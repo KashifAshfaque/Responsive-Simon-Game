@@ -1,0 +1,148 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding-top: 16px;
+    background-color: white;
+}
+
+/* headings */
+h1 {
+    font-size: 2rem;
+    margin-bottom: 4px;
+}
+h2 {
+    font-size: 1.9rem;
+    margin-bottom: 16px;
+}
+
+/* center game area */
+.game-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* 2x2 GRID, responsive */
+.btn-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: min(90vw, 360px);
+}
+
+/* buttons */
+.btn {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 25px;
+    border: 5px solid black;
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* colors */
+.red    { background-color: #d95980; }
+.yellow { background-color: #f99b45; }
+.green  { background-color: #63aac0; }
+.purple { background-color: #819ff9; }
+
+/* flash effects */
+.flash {
+    background-color: white;
+}
+.userflash {
+    background-color: green;
+}
+
+/* BLUR STATE (game start se pehle / reset ke baad) */
+.btn.blur {
+    filter: blur(3px);
+    opacity: 0.5;
+    pointer-events: none; /* click disable */
+}
+
+/* ACTIVE STATE (game running) */
+.btn.active {
+    filter: none;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* mobile / tablet start button */
+#virtualKey {
+    display: none;              /* desktop pe hide */
+    margin: 20px auto 0 auto;
+    padding: 10px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 2px solid #333;
+    background: #c244d6;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* jab width chhoti ho (mobile / tablet) tab dikhana */
+@media (max-width: 900px) {
+    #virtualKey {
+        display: inline-block;
+    }
+}
+
+
+
+
+#virtualKey.blur-btn {
+    filter: blur(2px);
+    opacity: 0.4;
+    pointer-events: none;     /* click disable */
+}
+
+
+
+/* blinking + color change animation */
+.blink {
+    animation: blinkColor 0.8s infinite alternate ease-in-out;
+    font-weight: 600;
+}
+
+/* random-like color sequence */
+@keyframes blinkColor {
+    100%   { color: #ff0066; }
+    25%  { color: #00ccff; }
+    50%  { color: #ffcc00; }
+    75%  { color: #66ff66; }
+    100% { color: #834e52; }
+     40%   { color: #ad3b69; }
+    25%  { color: #36aecc; }
+    50%  { color: #a68605; }
+    75%  { color: #269b26; }
+    100% { color: #6b3008; }
+    40%   { color: #ff0066; }
+    25%  { color: #00ccff; }
+    70%  { color: #ffcc00; }
+    75%  { color: #66ff66; }
+    80% { color: #834e52; }
+    100%   { color: #ad3b69; }
+    25%  { color: #36aecc; }
+    50%  { color: #a68605; }
+    55%  { color: #269b26; }
+    10% { color: #6b3008; }
+
+}
+
